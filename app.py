@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+from bonus3_chat import answer_question
 
 # ==========================================
 # 1. PAGE CONFIGURATION
@@ -552,3 +553,56 @@ st.markdown(
 st.caption(
     "Built using Python, Pandas, Streamlit and Plotly."
 )
+# ==========================================
+# BONUS 3 - ASK THE DATA
+# ==========================================
+
+st.divider()
+
+st.header("🤖 Ask the Data")
+st.write(
+    "Ask questions about Zippto Night Owl business performance."
+)
+
+# Store chat history
+if "chat_history" not in st.session_state:
+    st.session_state.chat_history = []
+
+# Display previous messages
+for message in st.session_state.chat_history:
+
+    with st.chat_message(message["role"]):
+        st.markdown(message["content"])
+
+# Chat input
+user_question = st.chat_input(
+    "Ask something about your Zippto data..."
+)
+
+if user_question:
+
+    # Display user question
+    with st.chat_message("user"):
+        st.markdown(user_question)
+
+    st.session_state.chat_history.append({
+        "role": "user",
+        "content": user_question
+    })
+
+    # Generate answer
+    response = answer_question(user_question)
+
+    # Display assistant answer
+    with st.chat_message("assistant"):
+        st.markdown(response)
+
+    st.session_state.chat_history.append({
+        "role": "assistant",
+        "content": response
+    })
+
+# Clear chat button
+if st.button("Clear Chat"):
+    st.session_state.chat_history = []
+    st.rerun()
