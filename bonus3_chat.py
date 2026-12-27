@@ -1,9 +1,9 @@
 import pandas as pd
 
 # Load datasets
-df = pd.read_csv("delivered_post.csv")
-experiment = pd.read_csv("experiment.csv")
-stores = pd.read_csv("stores.csv")
+df = pd.read_csv("data/delivered_post.csv")
+experiment = pd.read_csv("data/experiment.csv")
+stores = pd.read_csv("data/stores.csv")
 
 # Identify night and day orders
 night = df[df["hour"].isin([0, 1, 2, 3])].copy()

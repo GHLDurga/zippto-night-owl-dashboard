@@ -23,9 +23,9 @@ st.markdown("### Night Delivery Performance & Experiment Analysis")
 @st.cache_data
 def load_data():
 
-    orders = pd.read_csv("delivered_post.csv")
-    experiment = pd.read_csv("experiment.csv")
-    stores = pd.read_csv("stores.csv")
+    orders = pd.read_csv("data/delivered_post.csv")
+    experiment = pd.read_csv("data/experiment.csv")
+    stores = pd.read_csv("data/stores.csv")
 
     orders['created_at'] = pd.to_datetime(orders['created_at'])
     orders['order_date'] = pd.to_datetime(orders['order_date'])
